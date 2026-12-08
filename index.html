@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="vi" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thiệp Cưới Long Phụng Đỏ - Văn Chính &amp; Khánh Hòa</title>
+  <meta name="description" content="Thiệp cưới online Long Phụng Đỏ - Văn Chính &amp; Khánh Hòa" />
+  <meta name="theme-color" content="#680e0e" />
+
+  <!-- Google Fonts fallback for Vietnamese diacritics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-sans bg-white">
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 left-4 right-4 z-[99999] flex flex-col items-center gap-2 pointer-events-none"></div>
+
+  <!-- Background Audio -->
+  <audio id="bg-music" loop preload="auto" src="https://cdn.chungdoi.com/music/le-duong.mp3"></audio>
+
+  <div class="min-h-screen w-full bg-white">
+    <main class="min-h-screen w-full flex justify-center overflow-x-clip bg-white">
+      <div
+        class="relative w-full max-w-[480px] md:max-w-[900px] md:mx-auto overflow-hidden md:border md:border-[#e9ce9e22] rounded shadow-2xl"
+        style="background-color: rgb(104, 14, 14); color: rgb(233, 206, 158);"
+      >
+        <!-- Parallax Decorative Backgrounds -->
+        <div
+          id="parallax-bg-top"
+          class="absolute left-1/2 pointer-events-none z-[1]"
+          style="top: 700px; width: clamp(800px, 150vw, 1600px); height: clamp(1200px, 300vw, 2400px); background-image: url('assets/images/bg-main.webp'); background-size: contain; background-position: center top; background-repeat: no-repeat; opacity: 0.4; will-change: transform; transform: translate(-50%, 0px);"
+        ></div>
+        <div
+          id="parallax-bg-bottom"
+          class="absolute pointer-events-none z-[1]"
+          style="bottom: -200px; left: 65%; width: clamp(800px, 150vw, 1600px); height: clamp(1200px, 300vw, 2400px); background-image: url('assets/images/bg-main.webp'); background-size: contain; background-position: center bottom; background-repeat: no-repeat; opacity: 0.4; will-change: transform; transform: translate(-50%, 0px) scaleY(-1);"
+        ></div>
+
+        <!-- Hero Header -->
+        <header class="relative flex h-[472px] md:h-[650px] flex-col items-center justify-center text-center z-10">
+          <div class="absolute top-12 md:top-16 flex w-full justify-center gap-8 opacity-[0.15] pointer-events-none select-none">
+            <img alt="Rồng" class="h-[354px] md:h-[572px] w-auto object-contain" src="assets/images/rong.webp" />
+            <img alt="Phượng" class="h-[354px] md:h-[572px] w-auto object-contain" src="assets/images/phuong.webp" />
+          </div>
+          <div class="relative z-10 flex w-full flex-col items-center gap-6 px-6 md:px-10">
+            <div class="font-pinyon w-full">
+              <div class="flex w-full justify-center">
+                <span class="whitespace-nowrap leading-[75px] md:leading-[105px] text-[50px] md:text-[68px]">Văn Chính</span>
+              </div>
+              <div class="font-ampersand mt-1 text-[37px] md:text-[50px] leading-[56px] md:leading-[75px]">&amp;</div>
+              <div class="flex w-full justify-center">
+                <span class="whitespace-nowrap leading-[75px] md:leading-[105px] text-[50px] md:text-[68px]">Khánh Hòa</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Album Ảnh -->
+        <div class="relative flex flex-col items-center px-6 md:px-10 pb-12 md:pb-16 md:mt-8 z-10">
+          <h2 class="uppercase font-normal text-[20px] md:text-[26px] font-wedding-serif tracking-[0.05em]" style="color: rgb(233, 206, 158);">
+            <span>Album Ảnh</span>
+          </h2>
+
+          <div class="mt-6 w-full max-w-[432px] md:max-w-[600px]">
+            <div id="carousel-viewport" class="relative h-[340px] md:h-[520px] touch-pan-y">
+              <button
+                id="carousel-prev"
+                type="button"
+                aria-label="Previous photo"
+                class="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-[200] w-9 h-9 items-center justify-center rounded-full bg-black/40 hover:bg-black/65 text-[#e9ce9e] border border-[#e9ce9e]/30 transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+                </svg>
+              </button>
+              <button
+                id="carousel-next"
+                type="button"
+                aria-label="Next photo"
+                class="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 z-[200] w-9 h-9 items-center justify-center rounded-full bg-black/40 hover:bg-black/65 text-[#e9ce9e] border border-[#e9ce9e]/30 transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+              </button>
+
+              <div class="relative w-full h-full flex items-center justify-center" style="perspective: 1000px;">
+                <div data-carousel-slide="0" class="absolute h-[92%] rounded-2xl overflow-hidden shadow-xl cursor-pointer transition-all ease-in-out" style="aspect-ratio: 1 / 1; transition-duration: 900ms;">
+                  <img alt="Ảnh cưới Văn Chính & Khánh Hòa 1" class="h-full w-full object-cover" src="assets/images/album/0919 VIP KHANH HOA VAN CHINH.JPG" />
+                </div>
+                <div data-carousel-slide="1" class="absolute h-[92%] rounded-2xl overflow-hidden shadow-xl cursor-pointer transition-all ease-in-out" style="aspect-ratio: 1 / 1; transition-duration: 900ms;">
+                  <img alt="Ảnh cưới Văn Chính & Khánh Hòa 2" class="h-full w-full object-cover" src="assets/images/album/0956 VIP KHANH HOA VAN CHINH.JPG" />
+                </div>
+                <div data-carousel-slide="2" class="absolute h-[92%] rounded-2xl overflow-hidden shadow-xl cursor-pointer transition-all ease-in-out" style="aspect-ratio: 1 / 1; transition-duration: 900ms;">
+                  <img alt="Ảnh cưới Văn Chính & Khánh Hòa 3" class="h-full w-full object-cover" src="assets/images/album/1001 VIP KHANH HOA VAN CHINH.JPG" />
+                </div>
+                <div data-carousel-slide="3" class="absolute h-[92%] rounded-2xl overflow-hidden shadow-xl cursor-pointer transition-all ease-in-out" style="aspect-ratio: 1 / 1; transition-duration: 900ms;">
+                  <img alt="Ảnh cưới Văn Chính & Khánh Hòa 4" class="h-full w-full object-cover" src="assets/images/album/1068 VIP KHANH HOA VAN CHINH.JPG" />
+                </div>
+                <div data-carousel-slide="4" class="absolute h-[92%] rounded-2xl overflow-hidden shadow-xl cursor-pointer transition-all ease-in-out" style="aspect-ratio: 1 / 1; transition-duration: 900ms;">
+                  <img alt="Ảnh cưới Văn Chính & Khánh Hòa 5" class="h-full w-full object-cover" src="assets/images/album/1078 VIP KHANH HOA VAN CHINH.JPG" />
+                </div>
+                <div data-carousel-slide="5" class="absolute h-[92%] rounded-2xl overflow-hidden shadow-xl cursor-pointer transition-all ease-in-out" style="aspect-ratio: 1 / 1; transition-duration: 900ms;">
+                  <img alt="Ảnh cưới Văn Chính & Khánh Hòa 6" class="h-full w-full object-cover" src="assets/images/album/1096 VIP KHANH HOA VAN CHINH.JPG" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-center gap-1.5 mt-3">
+              <button data-carousel-dot="0" type="button" aria-label="Go to photo 1" class="rounded-full transition-all duration-300 w-6 h-2 bg-current opacity-70"></button>
+              <button data-carousel-dot="1" type="button" aria-label="Go to photo 2" class="rounded-full transition-all duration-300 w-2 h-2 bg-current opacity-25 hover:opacity-40"></button>
+              <button data-carousel-dot="2" type="button" aria-label="Go to photo 3" class="rounded-full transition-all duration-300 w-2 h-2 bg-current opacity-25 hover:opacity-40"></button>
+              <button data-carousel-dot="3" type="button" aria-label="Go to photo 4" class="rounded-full transition-all duration-300 w-2 h-2 bg-current opacity-25 hover:opacity-40"></button>
+              <button data-carousel-dot="4" type="button" aria-label="Go to photo 5" class="rounded-full transition-all duration-300 w-2 h-2 bg-current opacity-25 hover:opacity-40"></button>
+              <button data-carousel-dot="5" type="button" aria-label="Go to photo 6" class="rounded-full transition-all duration-300 w-2 h-2 bg-current opacity-25 hover:opacity-40"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thông tin Lễ cưới & Tiệc cưới -->
+        <section class="relative flex flex-col gap-14 md:gap-18 px-3 md:px-6 pb-24 md:pb-32 z-10">
+          <h2 class="uppercase font-normal text-[20px] md:text-[26px] text-center font-wedding-serif tracking-[0.05em]" style="color: rgb(233, 206, 158);">
+            <span>THÔNG TIN LỄ CƯỚI</span>
+          </h2>
+
+          <!-- Family Info Grid -->
+          <div class="relative grid grid-cols-2 gap-x-3 md:gap-x-8 gap-y-0.5 text-center font-wedding-serif tracking-[0.03em] max-w-[720px] w-full mx-auto">
+            <!-- Row 1: NHÀ TRAI / NHÀ GÁI -->
+            <div class="text-xs md:text-base font-bold uppercase tracking-[0.12em] leading-tight pb-0.5" style="color: rgb(233, 206, 158);">
+              NHÀ TRAI
+            </div>
+            <div class="text-xs md:text-base font-bold uppercase tracking-[0.12em] leading-tight pb-0.5" style="color: rgb(233, 206, 158);">
+              NHÀ GÁI
+            </div>
+
+            <!-- Row 2: Thân phụ (Nhà trai bỏ trống) / Ông: Nguyễn Hùng Mạnh -->
+            <div class="text-[12px] md:text-[17px] font-semibold leading-tight min-h-[1.25em]" aria-hidden="true"></div>
+            <div class="text-[12px] md:text-[17px] [overflow-wrap:anywhere] font-semibold leading-tight" style="color: rgb(217, 188, 134);">
+              Ông: Nguyễn Hùng Mạnh
+            </div>
+
+            <!-- Row 3: Mẹ chú rể cùng hàng với Mẹ cô dâu -->
+            <div class="text-[12px] md:text-[17px] [overflow-wrap:anywhere] font-semibold leading-tight" style="color: rgb(217, 188, 134);">
+              Bà: Trần Thị Suê
+            </div>
+            <div class="text-[12px] md:text-[17px] [overflow-wrap:anywhere] font-semibold leading-tight" style="color: rgb(217, 188, 134);">
+              Bà: Nguyễn Thị Hằng
+            </div>
+
+            <!-- Row 4: Địa chỉ 2 bên -->
+            <div class="[overflow-wrap:anywhere] text-[10.5px] md:text-[13.5px] leading-tight tracking-normal w-[94%] md:w-[85%] mx-auto" style="color: rgb(217, 188, 134);">Ngõ 12, Phố Việt Thắng, Phường Việt Hòa, TP Hải Dương</div>
+            <div class="[overflow-wrap:anywhere] text-[10.5px] md:text-[13.5px] leading-tight tracking-normal w-[94%] md:w-[85%] mx-auto" style="color: rgb(217, 188, 134);">Thôn Tân Nghĩa, Xã Văn Giang, Tỉnh Hưng Yên</div>
+          </div>
+
+          <!-- Announcement -->
+          <div class="relative text-center font-wedding-serif text-[16px] md:text-[20px] flex flex-col gap-2 mx-auto md:max-w-[560px]" style="white-space: pre-line; color: rgb(233, 206, 158);">
+            <span>TRÂN TRỌNG BÁO TIN&#10;LỄ THÀNH HÔN CỦA CON CHÚNG TÔI</span>
+          </div>
+
+          <!-- Bride & Groom Names -->
+          <div class="w-full min-w-0 relative flex flex-col items-center text-center gap-3 md:gap-4">
+            <h3 class="font-pinyon w-[80%] min-h-[80px] flex items-center justify-center leading-[50px] md:leading-[100px] whitespace-nowrap text-[42px] md:text-[56px]">
+              Văn Chính
+            </h3>
+            <!-- <div class="text-xs uppercase tracking-[0.2em] font-wedding-serif" style="color: rgb(217, 188, 134);">
+              <span>CHÚ RỂ</span>
+            </div> -->
+            <div class="font-ampersand text-[35px] md:text-[48px]">&amp;</div>
+            <h3 class="font-pinyon w-[80%] min-h-[80px] flex items-center justify-center leading-[50px] md:leading-[100px] whitespace-nowrap text-[42px] md:text-[56px]">
+              Khánh Hòa
+            </h3>
+            <!-- <div class="text-xs uppercase tracking-[0.2em] font-wedding-serif" style="color: rgb(217, 188, 134);">
+              <span>CÔ DÂU</span>
+            </div> -->
+          </div>
+
+          <!-- Ceremony Date & Time (Lễ Thành Hôn - Nhà Trai) -->
+          <div class="relative flex flex-col items-center gap-4 md:gap-5 text-center font-wedding-serif">
+            <div class="flex flex-col items-center gap-2" style="color: rgb(233, 206, 158);">
+              <span class="whitespace-pre-line tracking-[0.05em] text-[16px] md:text-[20px]">LỄ THÀNH HÔN ĐƯỢC CỬ HÀNH TẠI&#10;TƯ GIA NHÀ TRAI</span>
+              <p class="text-xs md:text-sm opacity-80 max-w-md mx-auto">Ngõ 12, Phố Việt Thắng, Phường Việt Hòa, TP Hải Dương</p>
+              <p class="font-normal text-[16px] md:text-[18px] mt-1 uppercase" style="color: rgb(233, 206, 158);">VÀO LÚC</p>
+            </div>
+            <div class="text-[20px] md:text-[30px]" style="color: rgb(233, 206, 158);">13:00</div>
+            <div class="flex items-center gap-6" style="color: rgb(233, 206, 158);">
+              <span class="text-[12px] md:text-[16px] text-right">CHỦ NHẬT</span>
+              <img alt="divider" class="h-6 md:h-8 w-[2px]" src="assets/images/line6.svg" />
+              <span class="text-[30px] md:text-[40px]">27</span>
+              <img alt="divider" class="h-6 md:h-8 w-[2px]" src="assets/images/line6.svg" />
+              <span class="text-[12px] md:text-[16px] text-left">THÁNG 12</span>
+            </div>
+            <div class="text-[18px] md:text-[24px]" style="color: rgb(233, 206, 158);">2026</div>
+            <div class="text-xs md:text-sm uppercase tracking-[0.2em]" style="color: rgb(233, 206, 158);">
+              (Tức ngày 19 tháng 11 năm Bính Ngọ)
+            </div>
+          </div>
+
+          <!-- Reception Heading -->
+          <h2 class="uppercase font-normal text-[20px] md:text-[26px] text-center font-wedding-serif tracking-[0.05em]" style="color: rgb(233, 206, 158);">
+            <span>THÔNG TIN TIỆC CƯỚI</span>
+          </h2>
+
+          <!-- Two Reception Cards (Nhà Gái & Nhà Trai) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[780px] w-full mx-auto px-2 font-wedding-serif">
+            <!-- Thiệp Nhà Gái -->
+            <div class="rounded-2xl border p-6 flex flex-col items-center text-center gap-3 shadow-lg" style="border-color: rgba(233, 206, 158, 0.35); background-color: rgba(255, 255, 255, 0.05);">
+              <span class="text-xs uppercase tracking-[0.2em] px-3 py-1 rounded-full border" style="border-color: rgba(233, 206, 158, 0.4); color: rgb(233, 206, 158);">
+                Tiệc Cưới Nhà Gái
+              </span>
+              <div class="text-[22px] md:text-[26px] font-semibold mt-1">16:00</div>
+              <div class="flex items-center gap-5">
+                <span class="text-[12px] md:text-[14px] uppercase text-right">THỨ BẢY</span>
+                <img alt="divider" class="h-6 w-[2px]" src="assets/images/line6.svg" />
+                <span class="text-[28px] md:text-[34px]">26</span>
+                <img alt="divider" class="h-6 w-[2px]" src="assets/images/line6.svg" />
+                <span class="text-[12px] md:text-[14px] uppercase text-left">THÁNG 12</span>
+              </div>
+              <div class="text-[16px] md:text-[18px]">2026</div>
+              <div class="text-[11px] md:text-xs uppercase tracking-[0.15em] opacity-80" style="color: rgb(217, 188, 134);">
+                (Tức ngày 18 tháng 11 năm Bính Ngọ)
+              </div>
+              <p class="text-xs md:text-sm leading-relaxed mt-1 opacity-90">
+                Tại: Thôn Tân Nghĩa, Xã Văn Giang, Tỉnh Hưng Yên
+              </p>
+            </div>
+
+            <!-- Thiệp Nhà Trai -->
+            <div class="rounded-2xl border p-6 flex flex-col items-center text-center gap-3 shadow-lg" style="border-color: rgba(233, 206, 158, 0.35); background-color: rgba(255, 255, 255, 0.05);">
+              <span class="text-xs uppercase tracking-[0.2em] px-3 py-1 rounded-full border" style="border-color: rgba(233, 206, 158, 0.4); color: rgb(233, 206, 158);">
+                Tiệc Cưới Nhà Trai
+              </span>
+              <div class="text-[22px] md:text-[26px] font-semibold mt-1">08:30</div>
+              <div class="flex items-center gap-5">
+                <span class="text-[12px] md:text-[14px] uppercase text-right">CHỦ NHẬT</span>
+                <img alt="divider" class="h-6 w-[2px]" src="assets/images/line6.svg" />
+                <span class="text-[28px] md:text-[34px]">27</span>
+                <img alt="divider" class="h-6 w-[2px]" src="assets/images/line6.svg" />
+                <span class="text-[12px] md:text-[14px] uppercase text-left">THÁNG 12</span>
+              </div>
+              <div class="text-[16px] md:text-[18px]">2026</div>
+              <div class="text-[11px] md:text-xs uppercase tracking-[0.15em] opacity-80" style="color: rgb(217, 188, 134);">
+                (Tức ngày 19 tháng 11 năm Bính Ngọ)
+              </div>
+              <p class="text-xs md:text-sm leading-relaxed mt-1 opacity-90">
+                Tại: Ngõ 12, Phố Việt Thắng, Phường Việt Hòa, TP Hải Dương
+              </p>
+            </div>
+          </div>
+
+          <!-- December 2026 Calendar -->
+          <div class="relative flex flex-col items-center gap-4 text-center font-wedding-serif" style="color: rgb(233, 206, 158);">
+            <div class="mt-2 w-[296px] md:w-[352px] max-w-full mx-auto">
+              <div class="w-full mx-auto rounded-lg overflow-hidden border" style="border-color: rgba(233, 206, 158, 0.27); color: rgb(233, 206, 158);">
+                <div class="text-center py-2.5 text-[13px] md:text-[14px] font-semibold tracking-wide border-b" style="border-color: rgba(233, 206, 158, 0.27);">
+                  Tháng 12 / 2026
+                </div>
+                <div class="grid grid-cols-7 border-b-2" style="border-color: rgb(233, 206, 158);">
+                  <div class="text-center py-1.5 text-[10px] md:text-[11px] font-medium opacity-60">T2</div>
+                  <div class="text-center py-1.5 text-[10px] md:text-[11px] font-medium opacity-60">T3</div>
+                  <div class="text-center py-1.5 text-[10px] md:text-[11px] font-medium opacity-60">T4</div>
+                  <div class="text-center py-1.5 text-[10px] md:text-[11px] font-medium opacity-60">T5</div>
+                  <div class="text-center py-1.5 text-[10px] md:text-[11px] font-medium opacity-60">T6</div>
+                  <div class="text-center py-1.5 text-[10px] md:text-[11px] font-medium opacity-60">T7</div>
+                  <div class="text-center py-1.5 text-[10px] md:text-[11px] font-medium opacity-60">CN</div>
+                </div>
+                <!-- Dec 1, 2026 is Tuesday (T3) -->
+                <div class="grid grid-cols-7 gap-y-0.5 px-1 py-2">
+                  <div class="h-[30px] md:h-[34px]"></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">1</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">2</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">3</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">4</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">5</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">6</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">7</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">8</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">9</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">10</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">11</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">12</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">13</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">14</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">15</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">16</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">17</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">18</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">19</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">20</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">21</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">22</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">23</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">24</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">25</span></div>
+                  <!-- Day 26: Nhà Gái -->
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]" title="Tiệc cưới Nhà Gái (26/12)">
+                    <div class="relative w-[26px] h-[24px] md:w-[30px] md:h-[28px] flex items-center justify-center">
+                      <svg viewBox="0 0 24 22" class="absolute inset-0 w-full h-full drop-shadow-sm" fill="rgba(233, 206, 158, 0.78)">
+                        <path d="M12 21C12 21 1.5 13.5 1.5 7.5C1.5 4.46 3.96 2 7 2C8.76 2 10.35 2.81 11.4 4.09L12 4.8L12.6 4.09C13.65 2.81 15.24 2 17 2C20.04 2 22.5 4.46 22.5 7.5C22.5 13.5 12 21 12 21Z" />
+                      </svg>
+                      <span class="relative z-10 text-[11px] md:text-[12px] font-bold" style="color: rgb(51, 51, 51);">26</span>
+                    </div>
+                  </div>
+                  <!-- Day 27: Nhà Trai & Lễ Thành Hôn -->
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]" title="Tiệc cưới Nhà Trai & Lễ Thành Hôn (27/12)">
+                    <div class="relative w-[26px] h-[24px] md:w-[30px] md:h-[28px] flex items-center justify-center">
+                      <svg viewBox="0 0 24 22" class="absolute inset-0 w-full h-full drop-shadow-sm" fill="#e9ce9e">
+                        <path d="M12 21C12 21 1.5 13.5 1.5 7.5C1.5 4.46 3.96 2 7 2C8.76 2 10.35 2.81 11.4 4.09L12 4.8L12.6 4.09C13.65 2.81 15.24 2 17 2C20.04 2 22.5 4.46 22.5 7.5C22.5 13.5 12 21 12 21Z" />
+                      </svg>
+                      <span class="relative z-10 text-[11px] md:text-[12px] font-bold" style="color: rgb(51, 51, 51);">27</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">28</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">29</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">30</span></div>
+                  <div class="flex items-center justify-center h-[30px] md:h-[34px]"><span class="text-[12px] md:text-[13px]">31</span></div>
+                </div>
+              </div>
+              <p class="mt-2 text-[11px] opacity-75">♥ 26/12: Tiệc Nhà Gái &nbsp;•&nbsp; ♥ 27/12: Tiệc Nhà Trai &amp; Lễ Thành Hôn</p>
+            </div>
+
+            <a
+              href="https://www.google.com/calendar/render?action=TEMPLATE&text=%C4%90%C3%A1m%20c%C6%B0%E1%BB%9Bi%20V%C4%83n%20Ch%C3%ADnh%20%26%20Kh%C3%A1nh%20H%C3%B2a&dates=20261227T013000Z/20261227T063000Z&ctz=Asia/Ho_Chi_Minh&details=Ti%E1%BB%87c%20c%C6%B0%E1%BB%9Bi%20(08%3A30)%20v%C3%A0%20L%E1%BB%85%20Th%C3%A0nh%20H%C3%B4n%20(13%3A00)%20c%E1%BB%A7a%20V%C4%83n%20Ch%C3%ADnh%20%26%20Kh%C3%A1nh%20H%C3%B2a%20t%E1%BA%A1i%20Ng%C3%B5%2012%2C%20Ph%E1%BB%91%20Vi%E1%BB%87t%20Th%E1%BA%AFng%2C%20Ph%C6%B0%E1%BB%9Dng%20Vi%E1%BB%87t%20H%C3%B2a%2C%20TP%20H%E1%BA%A3i%20D%C6%B0%C6%A1ng&location=Ng%C3%B5%2012%2C%20Ph%E1%BB%91%20Vi%E1%BB%87t%20Th%E1%BA%AFng%2C%20Ph%C6%B0%E1%BB%9Dng%20Vi%E1%BB%87t%20H%C3%B2a%2C%20TP%20H%E1%BA%A3i%20D%C6%B0%C6%A1ng"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2 text-sm underline underline-offset-4 decoration-1 transition-opacity hover:opacity-70"
+              style="color: rgb(233, 206, 158);"
+            >
+              <span>Thêm vào lịch</span>
+            </a>
+          </div>
+
+          <!-- RSVP Button -->
+          <div class="relative z-10 flex flex-col items-center justify-center w-full -mt-4 -mb-6">
+            <button
+              id="open-rsvp-btn"
+              type="button"
+              class="inline-flex items-center justify-center rounded-full px-6 py-2.5 font-semibold font-wedding-serif transition-transform hover:scale-[1.03] shadow-lg"
+              style="background-color: rgb(233, 206, 158); color: rgb(85, 63, 24);"
+            >
+              <span>XÁC NHẬN THAM DỰ</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Địa điểm & Bản đồ -->
+        <div class="pt-10 md:pt-12 relative z-10">
+          <section class="relative flex flex-col gap-6 md:gap-8 px-6 md:px-10 pb-12 md:pb-16 font-wedding-serif">
+            <div class="relative text-center">
+              <h3 class="font-normal uppercase text-[20px] md:text-[26px] flex flex-col items-center tracking-[0.05em]" style="color: rgb(233, 206, 158);">
+                <span>Địa điểm tổ chức</span>
+              </h3>
+
+              <!-- Venue Switcher Tabs -->
+              <div class="mt-4 flex justify-center gap-3">
+                <button
+                  id="map-tab-groom"
+                  type="button"
+                  class="px-4 py-1.5 rounded-full text-xs md:text-sm font-semibold border transition-all"
+                  style="background-color: rgb(233, 206, 158); color: rgb(85, 63, 24); border-color: rgb(233, 206, 158);"
+                >
+                  Nhà Trai (Hải Dương)
+                </button>
+                <button
+                  id="map-tab-bride"
+                  type="button"
+                  class="px-4 py-1.5 rounded-full text-xs md:text-sm font-semibold border transition-all"
+                  style="background-color: transparent; color: rgb(233, 206, 158); border-color: rgba(233, 206, 158, 0.4);"
+                >
+                  Nhà Gái (Hưng Yên)
+                </button>
+              </div>
+
+              <div id="map-address-text" class="mx-auto mt-4 max-w-sm md:max-w-[540px] text-center text-sm md:text-base tracking-wide pb-3 border-b border-white/10" style="color: rgb(233, 206, 158);">
+                Tư Gia Nhà Trai: Ngõ 12, Phố Việt Thắng, Phường Việt Hòa, TP Hải Dương
+              </div>
+            </div>
+
+            <div class="relative flex flex-col items-center gap-4 md:gap-5 w-full">
+              <iframe
+                id="map-iframe"
+                title="Bản đồ địa điểm tiệc cưới"
+                class="h-[280px] md:h-[380px] w-full max-w-[340px] md:max-w-[560px] rounded-2xl overflow-hidden border"
+                src="https://maps.google.com/maps?q=Ng%C3%B5%2012%20Ph%E1%BB%91%20Vi%E1%BB%87t%20Th%E1%BA%AFng%2C%20Ph%C6%B0%E1%BB%9Dng%20Vi%E1%BB%87t%20H%C3%B2a%2C%20Th%C3%A0nh%20ph%E1%BB%91%20H%E1%BA%A3i%20D%C6%B0%C6%A1ng&z=16&output=embed"
+                loading="lazy"
+                allowfullscreen
+                referrerpolicy="no-referrer-when-downgrade"
+                style="border-color: rgb(217, 188, 134);"
+              ></iframe>
+              <a
+                id="map-directions-link"
+                href="https://www.google.com/maps/dir/?api=1&destination=Ng%C3%B5%2012%20Ph%E1%BB%91%20Vi%E1%BB%87t%20Th%E1%BA%AFng%2C%20Ph%C6%B0%E1%BB%9Dng%20Vi%E1%BB%87t%20H%C3%B2a%2C%20Th%C3%A0nh%20ph%E1%BB%91%20H%E1%BA%A3i%20D%C6%B0%C6%A1ng"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm md:text-base font-semibold transition-transform hover:scale-[1.03]"
+                style="color: rgb(233, 206, 158);"
+              >
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                </svg>
+                <span>Chỉ đường</span>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Lịch trình ngày cưới -->
+        <div class="relative z-10 flex flex-col gap-6 md:gap-8 px-4 mt-10 md:mt-12 mb-10 md:mb-12 font-wedding-serif">
+          <h2 class="uppercase font-normal text-[20px] md:text-[26px] text-center tracking-[0.05em]" style="color: rgb(233, 206, 158);">
+            <span>LỊCH TRÌNH NGÀY CƯỚI</span>
+          </h2>
+          <ol class="relative mx-auto grid w-full max-w-[520px] grid-cols-[minmax(0,1fr)_16px_minmax(0,1.3fr)] items-center gap-x-5 md:gap-x-8 gap-y-8 md:gap-y-10">
+            <li class="contents">
+              <span class="pt-0.5 text-right text-[14px] md:text-[16px] tabular-nums tracking-wide leading-snug" style="color: rgb(233, 206, 158);">
+                26/12 &bull; 16:00
+              </span>
+              <span aria-hidden="true" class="relative flex items-center justify-center self-stretch">
+                <span class="absolute left-1/2 -translate-x-1/2 w-px top-1/2 -bottom-8 md:-bottom-10" style="background-color: rgba(233, 206, 158, 0.4);"></span>
+                <span class="relative block h-2.5 w-2.5 rounded-full" style="background-color: rgb(233, 206, 158); box-shadow: rgba(233, 206, 158, 0.13) 0px 0px 0px 2px;"></span>
+              </span>
+              <span class="pt-0.5 text-start text-[15px] md:text-[18px] font-medium leading-snug" style="color: rgb(217, 188, 134);">
+                <span class="flex flex-col items-start">
+                  <span>Tiệc cưới Nhà Gái</span>
+                  <span class="text-xs opacity-75">Văn Giang, Hưng Yên</span>
+                </span>
+              </span>
+            </li>
+            <li class="contents">
+              <span class="pt-0.5 text-right text-[14px] md:text-[16px] tabular-nums tracking-wide leading-snug" style="color: rgb(233, 206, 158);">
+                27/12 &bull; 08:30
+              </span>
+              <span aria-hidden="true" class="relative flex items-center justify-center self-stretch">
+                <span class="absolute left-1/2 -translate-x-1/2 w-px -top-8 md:-top-10 -bottom-8 md:-bottom-10" style="background-color: rgba(233, 206, 158, 0.4);"></span>
+                <span class="relative block h-2.5 w-2.5 rounded-full" style="background-color: rgb(233, 206, 158); box-shadow: rgba(233, 206, 158, 0.13) 0px 0px 0px 2px;"></span>
+              </span>
+              <span class="pt-0.5 text-start text-[15px] md:text-[18px] font-medium leading-snug" style="color: rgb(217, 188, 134);">
+                <span class="flex flex-col items-start">
+                  <span>Tiệc cưới Nhà Trai</span>
+                  <span class="text-xs opacity-75">Phường Việt Hòa, TP Hải Dương</span>
+                </span>
+              </span>
+            </li>
+            <li class="contents">
+              <span class="pt-0.5 text-right text-[14px] md:text-[16px] tabular-nums tracking-wide leading-snug" style="color: rgb(233, 206, 158);">
+                27/12 &bull; 13:00
+              </span>
+              <span aria-hidden="true" class="relative flex items-center justify-center self-stretch">
+                <span class="absolute left-1/2 -translate-x-1/2 w-px -top-8 md:-top-10 bottom-1/2" style="background-color: rgba(233, 206, 158, 0.4);"></span>
+                <span class="relative block h-2.5 w-2.5 rounded-full" style="background-color: rgb(233, 206, 158); box-shadow: rgba(233, 206, 158, 0.13) 0px 0px 0px 2px;"></span>
+              </span>
+              <span class="pt-0.5 text-start text-[15px] md:text-[18px] font-medium leading-snug" style="color: rgb(217, 188, 134);">
+                <span class="flex flex-col items-start">
+                  <span>Lễ Thành Hôn</span>
+                  <span class="text-xs opacity-75">Tư gia Nhà Trai, TP Hải Dương</span>
+                </span>
+              </span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Sổ lưu bút -->
+        <section class="relative px-6 md:px-10 pt-10 md:pt-12 pb-8 md:pb-10 z-10 font-wedding-serif" style="color: rgb(233, 206, 158);">
+          <div class="text-center">
+            <h2 class="uppercase font-normal text-[20px] md:text-[26px] tracking-[0.05em]">
+              <span>Sổ lưu bút</span>
+            </h2>
+          </div>
+
+          <form id="guestbook-form" class="mt-6 mx-auto w-full max-w-full md:max-w-[600px]">
+            <div class="rounded-2xl border p-6 shadow-lg backdrop-blur-sm" style="border-color: rgba(233, 206, 158, 0.4); background-color: rgba(255, 255, 255, 0.08);">
+              <div class="mb-4">
+                <input
+                  id="guest-name-input"
+                  placeholder="Nhập tên của bạn*"
+                  class="wedding-input w-full rounded-lg border px-4 py-3 text-sm focus:outline-none"
+                  maxlength="500"
+                  required
+                  type="text"
+                  style="border-color: rgb(233, 206, 158); color: rgb(233, 206, 158); background-color: rgba(233, 206, 158, 0.1);"
+                />
+              </div>
+              <textarea
+                id="guest-wish-input"
+                placeholder="Nhập lời chúc của bạn*"
+                class="wedding-input w-full rounded-lg border px-4 py-3 text-sm focus:outline-none resize-none"
+                rows="4"
+                maxlength="10000"
+                required
+                style="border-color: rgb(233, 206, 158); color: rgb(233, 206, 158); background-color: rgba(233, 206, 158, 0.1);"
+              ></textarea>
+              <div class="mt-4 flex items-center justify-between text-xs">
+                <div class="flex items-center text-xs space-x-1">
+                  <button
+                    id="ai-wish-btn"
+                    type="button"
+                    class="p-2 rounded-lg transition-all duration-200 hover:scale-110 text-base leading-none"
+                    title="Gợi ý lời chúc"
+                    style="background-color: rgba(233, 206, 158, 0.1); color: rgb(233, 206, 158);"
+                  >
+                    🪄
+                  </button>
+                </div>
+                <button
+                  type="submit"
+                  class="rounded-full px-6 py-2 text-sm font-semibold transition-transform hover:scale-105"
+                  style="background-color: rgb(233, 206, 158); color: rgb(85, 63, 24);"
+                >
+                  <span>GỬI LỜI CHÚC</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div id="guestbook-list" class="guestbook-scroll mt-8 w-full space-y-3 max-h-[380px] md:max-h-[420px] overflow-y-auto pr-2 mx-auto max-w-full md:max-w-[600px]"></div>
+        </section>
+
+        <!-- Quà Mừng -->
+        <section class="relative px-6 md:px-10 pt-6 md:pt-8 pb-10 md:pb-14 z-10 font-wedding-serif">
+          <div class="mx-auto w-full max-w-full md:max-w-[600px] rounded-2xl overflow-hidden shadow-xl border" style="border-color: rgba(233, 206, 158, 0.4); background-color: rgba(255, 255, 255, 0.05);">
+            <div class="px-6 py-4 text-center" style="background-color: rgb(233, 206, 158);">
+              <h2 class="uppercase font-normal text-[20px] md:text-[26px] tracking-[0.05em]" style="color: rgb(85, 63, 24);">
+                Quà Mừng
+              </h2>
+            </div>
+
+            <div class="p-5 sm:p-6">
+              <div class="flex flex-col items-center gap-6 sm:flex-row sm:items-start sm:justify-center" style="color: rgb(233, 206, 158);">
+                <!-- Groom QR -->
+                <div class="flex flex-col items-center flex-1 max-w-[200px]">
+                  <h3 class="mb-2 text-xs min-h-[2rem] flex items-center justify-center font-medium text-center">
+                    Chú Rể - Văn Chính
+                  </h3>
+                  <div class="w-36 h-36 sm:w-40 sm:h-40 bg-white rounded-xl p-2 shadow-lg flex items-center justify-center border-2" style="border-color: rgba(233, 206, 158, 0.25);">
+                    <img alt="QR Chú Rể" class="w-full h-full object-contain" src="assets/images/qr-groom.png" />
+                  </div>
+                  <div class="mt-2 text-center space-y-0.5">
+                    <p class="text-[11px]">Ngân hàng</p>
+                    <p class="text-[11px] font-mono">0000000000</p>
+                    <p class="text-[11px] font-semibold">VAN CHINH</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-download-qr="assets/images/qr-groom.png"
+                    data-filename="qr-chu-re-van-chinh.png"
+                    class="mt-2 text-[11px] px-3 py-1 inline-flex items-center gap-1 font-medium rounded-full transition-colors hover:bg-[#e9ce9e]/20"
+                    style="color: rgb(233, 206, 158); background-color: rgba(233, 206, 158, 0.1);"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Lưu QR
+                  </button>
+                </div>
+
+                <!-- Bride QR -->
+                <div class="flex flex-col items-center flex-1 max-w-[200px]">
+                  <h3 class="mb-2 text-xs min-h-[2rem] flex items-center justify-center font-medium text-center">
+                    Cô Dâu - Khánh Hòa
+                  </h3>
+                  <div class="w-36 h-36 sm:w-40 sm:h-40 bg-white rounded-xl p-2 shadow-lg flex items-center justify-center border-2" style="border-color: rgba(233, 206, 158, 0.25);">
+                    <img alt="QR Cô Dâu" class="w-full h-full object-contain" src="assets/images/qr-bride.png" />
+                  </div>
+                  <div class="mt-2 text-center space-y-0.5">
+                    <p class="text-[11px]">Ngân hàng</p>
+                    <p class="text-[11px] font-mono">8084856145</p>
+                    <p class="text-[11px] font-semibold">KHANH HOA</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-download-qr="assets/images/qr-bride.png"
+                    data-filename="qr-co-dau-khanh-hoa.png"
+                    class="mt-2 text-[11px] px-3 py-1 inline-flex items-center gap-1 font-medium rounded-full transition-colors hover:bg-[#e9ce9e]/20"
+                    style="color: rgb(233, 206, 158); background-color: rgba(233, 206, 158, 0.1);"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Lưu QR
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="relative mt-6 md:mt-8 flex flex-col items-center gap-6 md:gap-8 px-6 md:px-10 py-6 md:py-8 pb-10 text-center z-10 font-wedding-serif" style="color: rgb(217, 188, 134);">
+          <span class="whitespace-pre-line flex flex-col items-center gap-1 text-sm md:text-lg mx-auto md:max-w-[560px]">
+            <span>Gia đình xin chân thành cảm ơn quý khách đã đến chung vui.</span>
+          </span>
+          <span class="text-xs opacity-60">♡ Văn Chính &amp; Khánh Hòa ♡</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Music Player Button -->
+  <div class="fixed bottom-6 right-4 sm:right-6 z-40">
+    <button
+      id="music-toggle-btn"
+      type="button"
+      aria-label="Phát nhạc"
+      class="relative w-12 h-12 rounded-full shadow-lg cursor-pointer focus:outline-none transition-all hover:scale-110 active:scale-95 hover:shadow-xl"
+    >
+      <div
+        id="music-disc-ring"
+        class="absolute inset-0 rounded-full"
+        style="background: linear-gradient(to right bottom, rgba(233, 206, 158, 0.85), rgb(233, 206, 158), rgba(233, 206, 158, 0.9));"
+      >
+        <div class="absolute inset-1 rounded-full border border-white/30"></div>
+        <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-white/30 via-transparent to-transparent"></div>
+      </div>
+      <div class="absolute inset-0 flex items-center justify-center">
+        <!-- Note icon (paused) -->
+        <svg id="music-icon-note" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" class="h-5 w-5 text-[#553f18]">
+          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+        </svg>
+        <!-- Equalizer bars (playing) -->
+        <div id="music-icon-bars" class="hidden flex items-end gap-0.5 h-4">
+          <span class="w-1 bg-[#553f18] rounded-full animate-dance-1"></span>
+          <span class="w-1 bg-[#553f18] rounded-full animate-dance-2"></span>
+          <span class="w-1 bg-[#553f18] rounded-full animate-dance-3"></span>
+          <span class="w-1 bg-[#553f18] rounded-full animate-dance-4"></span>
+        </div>
+      </div>
+    </button>
+  </div>
+
+  <!-- RSVP Modal -->
+  <dialog id="rsvp-modal" class="wedding-modal w-[95vw] max-w-[456px] md:max-w-[855px] p-0">
+    <div class="rounded-2xl overflow-hidden shadow-2xl border border-[#e9ce9e]/30 font-wedding-serif" style="background-color: rgb(104, 14, 14); color: rgb(233, 206, 158);">
+      <div class="relative px-6 pt-5 pb-4 text-center" style="background-color: rgb(233, 206, 158);">
+        <button
+          id="rsvp-close"
+          type="button"
+          aria-label="Đóng"
+          class="w-8 h-8 rounded-full flex items-center justify-center absolute right-3 top-3 text-[#553f18] hover:bg-black/10 transition-colors"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <h2 class="uppercase font-normal text-[18px] md:text-[22px] tracking-[0.05em]" style="color: rgb(85, 63, 24);">
+          XÁC NHẬN THAM DỰ
+        </h2>
+      </div>
+
+      <form id="rsvp-form" class="p-5 sm:p-6 space-y-4 text-sm">
+        <div>
+          <label class="block mb-1.5 text-xs uppercase tracking-wider opacity-85">Họ và tên *</label>
+          <input
+            name="name"
+            type="text"
+            required
+            placeholder="Nhập họ tên của bạn"
+            class="wedding-input w-full rounded-lg border px-3.5 py-2.5 text-sm focus:outline-none"
+            style="border-color: rgba(233, 206, 158, 0.5); color: rgb(233, 206, 158); background-color: rgba(233, 206, 158, 0.1);"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block mb-1.5 text-xs uppercase tracking-wider opacity-85">Tham dự</label>
+            <select
+              name="attending"
+              class="w-full rounded-lg border px-3 py-2.5 text-sm focus:outline-none"
+              style="border-color: rgba(233, 206, 158, 0.5); color: rgb(233, 206, 158); background-color: rgb(85, 12, 12);"
+            >
+              <option value="yes">Có, tôi sẽ đến</option>
+              <option value="no">Rất tiếc, không thể đến</option>
+            </select>
+          </div>
+          <div>
+            <label class="block mb-1.5 text-xs uppercase tracking-wider opacity-85">Số khách</label>
+            <select
+              name="guests"
+              class="w-full rounded-lg border px-3 py-2.5 text-sm focus:outline-none"
+              style="border-color: rgba(233, 206, 158, 0.5); color: rgb(233, 206, 158); background-color: rgb(85, 12, 12);"
+            >
+              <option value="1">1 người</option>
+              <option value="2">2 người</option>
+              <option value="3">3 người</option>
+              <option value="4">4+ người</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block mb-1.5 text-xs uppercase tracking-wider opacity-85">Khách của</label>
+          <select
+            name="side"
+            class="w-full rounded-lg border px-3 py-2.5 text-sm focus:outline-none"
+            style="border-color: rgba(233, 206, 158, 0.5); color: rgb(233, 206, 158); background-color: rgb(85, 12, 12);"
+          >
+            <option value="groom">Nhà Trai - Hải Dương (27/12)</option>
+            <option value="bride">Nhà Gái - Hưng Yên (26/12)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block mb-1.5 text-xs uppercase tracking-wider opacity-85">Ghi chú</label>
+          <textarea
+            name="note"
+            rows="2"
+            placeholder="Lời nhắn hoặc yêu cầu đặc biệt (ăn chay, dị ứng...)"
+            class="wedding-input w-full rounded-lg border px-3.5 py-2 text-sm focus:outline-none resize-none"
+            style="border-color: rgba(233, 206, 158, 0.5); color: rgb(233, 206, 158); background-color: rgba(233, 206, 158, 0.1);"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-full py-2.5 text-sm font-semibold transition-transform hover:scale-[1.02]"
+          style="background-color: rgb(233, 206, 158); color: rgb(85, 63, 24);"
+        >
+          GỬI XÁC NHẬN
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Photo Lightbox Modal -->
+  <dialog id="lightbox-modal" class="wedding-modal lightbox-modal w-screen h-[100dvh]">
+    <div id="lightbox-stage" class="flex flex-col items-center h-[100dvh] w-screen px-2 sm:px-4 pt-10 sm:pt-12 pb-4 sm:pb-6">
+      <button
+        id="lightbox-close"
+        type="button"
+        aria-label="Close lightbox"
+        class="w-10 h-10 rounded-full flex items-center justify-center absolute right-3 sm:right-5 top-3 sm:top-4 z-10 text-white text-xl sm:text-2xl hover:bg-white/20 transition-colors"
+      >
+        ✕
+      </button>
+      <div id="lightbox-counter" class="absolute top-3 sm:top-4 left-3 sm:left-5 text-white text-sm sm:text-base bg-black/50 px-3 py-1 rounded-full shadow-md z-10">
+        1 / 6
+      </div>
+
+      <div class="relative flex flex-1 w-full max-w-5xl items-center justify-center px-8 sm:px-12 min-h-0">
+        <button
+          id="lightbox-prev"
+          type="button"
+          aria-label="Previous image"
+          class="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-white text-2xl sm:text-4xl absolute left-0 sm:left-2 z-10 hover:bg-white/20 transition-colors"
+        >
+          ‹
+        </button>
+        <img
+          id="lightbox-image"
+          alt="Ảnh cưới"
+          class="max-h-full max-w-full rounded-xl sm:rounded-2xl object-contain shadow-2xl select-none"
+          draggable="false"
+          src="assets/images/album/0919 VIP KHANH HOA VAN CHINH.JPG"
+        />
+        <button
+          id="lightbox-next"
+          type="button"
+          aria-label="Next image"
+          class="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-white text-2xl sm:text-4xl absolute right-0 sm:right-2 z-10 hover:bg-white/20 transition-colors"
+        >
+          ›
+        </button>
+      </div>
+
+      <div class="flex-shrink-0 flex gap-2 sm:gap-3 overflow-x-auto px-3 py-2 sm:py-3 mt-3 sm:mt-4 bg-black/40 rounded-lg backdrop-blur-sm max-w-[90vw] sm:max-w-[80vw]">
+        <button data-lightbox-thumb="0" type="button" aria-label="View image 1" class="flex-shrink-0 h-12 w-12 sm:h-16 sm:w-16 rounded-md sm:rounded-lg overflow-hidden transition-all duration-200">
+          <img class="h-full w-full object-cover" alt="Thumbnail 1" draggable="false" src="assets/images/album/0919 VIP KHANH HOA VAN CHINH.JPG" />
+        </button>
+        <button data-lightbox-thumb="1" type="button" aria-label="View image 2" class="flex-shrink-0 h-12 w-12 sm:h-16 sm:w-16 rounded-md sm:rounded-lg overflow-hidden transition-all duration-200">
+          <img class="h-full w-full object-cover" alt="Thumbnail 2" draggable="false" src="assets/images/album/0956 VIP KHANH HOA VAN CHINH.JPG" />
+        </button>
+        <button data-lightbox-thumb="2" type="button" aria-label="View image 3" class="flex-shrink-0 h-12 w-12 sm:h-16 sm:w-16 rounded-md sm:rounded-lg overflow-hidden transition-all duration-200">
+          <img class="h-full w-full object-cover" alt="Thumbnail 3" draggable="false" src="assets/images/album/1001 VIP KHANH HOA VAN CHINH.JPG" />
+        </button>
+        <button data-lightbox-thumb="3" type="button" aria-label="View image 4" class="flex-shrink-0 h-12 w-12 sm:h-16 sm:w-16 rounded-md sm:rounded-lg overflow-hidden transition-all duration-200">
+          <img class="h-full w-full object-cover" alt="Thumbnail 4" draggable="false" src="assets/images/album/1068 VIP KHANH HOA VAN CHINH.JPG" />
+        </button>
+        <button data-lightbox-thumb="4" type="button" aria-label="View image 5" class="flex-shrink-0 h-12 w-12 sm:h-16 sm:w-16 rounded-md sm:rounded-lg overflow-hidden transition-all duration-200">
+          <img class="h-full w-full object-cover" alt="Thumbnail 5" draggable="false" src="assets/images/album/1078 VIP KHANH HOA VAN CHINH.JPG" />
+        </button>
+        <button data-lightbox-thumb="5" type="button" aria-label="View image 6" class="flex-shrink-0 h-12 w-12 sm:h-16 sm:w-16 rounded-md sm:rounded-lg overflow-hidden transition-all duration-200">
+          <img class="h-full w-full object-cover" alt="Thumbnail 6" draggable="false" src="assets/images/album/1096 VIP KHANH HOA VAN CHINH.JPG" />
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
