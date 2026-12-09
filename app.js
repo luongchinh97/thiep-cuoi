@@ -59,12 +59,12 @@
 
   // --- 3D Coverflow Photo Carousel & Lightbox ---
   const GALLERY_IMAGES = [
-    'assets/images/album/0919 VIP KHANH HOA VAN CHINH.JPG',
-    'assets/images/album/0956 VIP KHANH HOA VAN CHINH.JPG',
-    'assets/images/album/1001 VIP KHANH HOA VAN CHINH.JPG',
-    'assets/images/album/1068 VIP KHANH HOA VAN CHINH.JPG',
-    'assets/images/album/1078 VIP KHANH HOA VAN CHINH.JPG',
-    'assets/images/album/1096 VIP KHANH HOA VAN CHINH.JPG',
+    'assets/images/album/optimized/0919-vip-khanh-hoa-van-chinh.jpg',
+    'assets/images/album/optimized/0956-vip-khanh-hoa-van-chinh.jpg',
+    'assets/images/album/optimized/1001-vip-khanh-hoa-van-chinh.jpg',
+    'assets/images/album/optimized/1068-vip-khanh-hoa-van-chinh.jpg',
+    'assets/images/album/optimized/1078-vip-khanh-hoa-van-chinh.jpg',
+    'assets/images/album/optimized/1096-vip-khanh-hoa-van-chinh.jpg',
   ];
 
   let currentSlide = 0;
@@ -113,6 +113,12 @@
         dot.className = 'rounded-full transition-all duration-300 w-2 h-2 bg-current opacity-25 hover:opacity-40';
       }
     });
+  }
+
+  function preloadImage(index) {
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = GALLERY_IMAGES[((index % GALLERY_IMAGES.length) + GALLERY_IMAGES.length) % GALLERY_IMAGES.length];
   }
 
   function goToSlide(index) {
@@ -233,6 +239,13 @@
   }
 
   renderCarousel();
+  // Decode the next images while the browser is idle so changing slides stays smooth.
+  const schedulePreload = window.requestIdleCallback || ((callback) => setTimeout(callback, 250));
+  schedulePreload(() => {
+    for (let offset = 1; offset < GALLERY_IMAGES.length; offset += 1) {
+      preloadImage(currentSlide + offset);
+    }
+  });
   startAutoSlide();
 
   // --- Lightbox Modal ---
