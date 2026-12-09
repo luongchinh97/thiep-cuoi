@@ -557,11 +557,13 @@
   renderWishes();
 
   // --- Background Music Player (Auto-play on open / first interaction) ---
-  const audioEl = document.getElementById('bg-music');
+  const musicFrame = document.getElementById('bg-music');
   const musicBtn = document.getElementById('music-toggle-btn');
   const musicIconNote = document.getElementById('music-icon-note');
   const musicIconBars = document.getElementById('music-icon-bars');
   const musicRing = document.getElementById('music-disc-ring');
+  const YOUTUBE_ORIGIN = 'https://www.youtube-nocookie.com';
+  let musicFrameReady = false;
   let isPlaying = false;
   let userManuallyPaused = false;
 
@@ -580,29 +582,45 @@
     }
   }
 
-  async function tryAutoPlayMusic() {
-    if (!audioEl || isPlaying || userManuallyPaused) return false;
+  function tryAutoPlayMusic(markAsPlaying = false) {
+    if (!musicFrame || isPlaying || userManuallyPaused) return false;
     try {
-      await audioEl.play();
-      isPlaying = true;
-      updateMusicUI();
+      musicFrame.contentWindow.postMessage(
+        JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
+        YOUTUBE_ORIGIN
+      );
+      if (markAsPlaying) {
+        isPlaying = true;
+        updateMusicUI();
+      }
       return true;
     } catch (_) {
       return false;
     }
   }
 
-  if (musicBtn && audioEl) {
-    musicBtn.addEventListener('click', async (e) => {
+  if (musicBtn && musicFrame) {
+    musicFrame.addEventListener('load', () => {
+      musicFrameReady = true;
+      if (!userManuallyPaused) tryAutoPlayMusic();
+    });
+
+    musicBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       try {
         if (isPlaying) {
-          audioEl.pause();
+          musicFrame.contentWindow.postMessage(
+            JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }),
+            YOUTUBE_ORIGIN
+          );
           isPlaying = false;
           userManuallyPaused = true;
         } else {
           userManuallyPaused = false;
-          await audioEl.play();
+          musicFrame.contentWindow.postMessage(
+            JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
+            YOUTUBE_ORIGIN
+          );
           isPlaying = true;
         }
         updateMusicUI();
@@ -611,24 +629,17 @@
       }
     });
 
-    audioEl.addEventListener('ended', () => {
-      isPlaying = false;
-      updateMusicUI();
-    });
-
-    // Attempt immediate autoplay on load; if blocked by browser policy, play on first user gesture
-    tryAutoPlayMusic().then((started) => {
-      if (started) return;
-      const unlockEvents = ['pointerdown', 'touchstart', 'keydown', 'click'];
-      const onFirstGesture = async (e) => {
-        if (musicBtn.contains(e.target)) return;
-        const ok = await tryAutoPlayMusic();
-        if (ok) {
-          unlockEvents.forEach((ev) => document.removeEventListener(ev, onFirstGesture, true));
-        }
-      };
-      unlockEvents.forEach((ev) => document.addEventListener(ev, onFirstGesture, { capture: true, passive: true }));
-    });
+    // Attempt immediate autoplay; browser policy may require the first user gesture.
+    const unlockEvents = ['pointerdown', 'touchstart', 'keydown', 'click'];
+    const onFirstGesture = (e) => {
+      if (musicBtn.contains(e.target)) return;
+      tryAutoPlayMusic(true);
+      if (isPlaying) {
+        unlockEvents.forEach((ev) => document.removeEventListener(ev, onFirstGesture, true));
+      }
+    };
+    unlockEvents.forEach((ev) => document.addEventListener(ev, onFirstGesture, { capture: true, passive: true }));
+    if (musicFrameReady) tryAutoPlayMusic();
   }
 
   // --- Slow Auto-Scroll on Open (stops permanently on hold or manual scrollbar/wheel/key) ---

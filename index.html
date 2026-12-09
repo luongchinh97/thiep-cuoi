@@ -20,8 +20,17 @@
   <!-- Toast Container -->
   <div id="toast-container" class="fixed top-4 left-4 right-4 z-[99999] flex flex-col items-center gap-2 pointer-events-none"></div>
 
-  <!-- Background Audio -->
-  <audio id="bg-music" loop preload="auto" src="https://cdn.chungdoi.com/music/le-duong.mp3"></audio>
+  <!-- Background Music: official YouTube source for I Do - Đức Phúc & 911 -->
+  <iframe
+    id="bg-music"
+    title="I Do - Đức Phúc & 911"
+    src="https://www.youtube-nocookie.com/embed/yP-Tr3qWJj4?enablejsapi=1&autoplay=1&playsinline=1&controls=0&loop=1&playlist=yP-Tr3qWJj4&rel=0"
+    width="200"
+    height="200"
+    allow="autoplay; encrypted-media"
+    class="fixed -z-50 h-[200px] w-[200px] opacity-0 pointer-events-none"
+    aria-hidden="true"
+  ></iframe>
 
   <div class="min-h-screen w-full bg-white">
     <main class="min-h-screen w-full flex justify-center overflow-x-clip bg-white">
