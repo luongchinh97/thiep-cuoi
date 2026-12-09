@@ -20,17 +20,14 @@
   <!-- Toast Container -->
   <div id="toast-container" class="fixed top-4 left-4 right-4 z-[99999] flex flex-col items-center gap-2 pointer-events-none"></div>
 
-  <!-- Background Music: official YouTube source for I Do - Đức Phúc & 911 -->
-  <iframe
+  <!-- Background Music: I Do - Đức Phúc & 911 -->
+  <audio
     id="bg-music"
-    title="I Do - Đức Phúc & 911"
-    src="https://www.youtube-nocookie.com/embed/yP-Tr3qWJj4?enablejsapi=1&autoplay=1&playsinline=1&controls=0&loop=1&playlist=yP-Tr3qWJj4&rel=0"
-    width="200"
-    height="200"
-    allow="autoplay; encrypted-media"
-    class="fixed -z-50 h-[200px] w-[200px] opacity-0 pointer-events-none"
-    aria-hidden="true"
-  ></iframe>
+    src="assets/music/i-do.mp3"
+    preload="auto"
+    loop
+    playsinline
+  ></audio>
 
   <div class="min-h-screen w-full bg-white">
     <main class="min-h-screen w-full flex justify-center overflow-x-clip bg-white">
@@ -394,7 +391,7 @@
                 id="map-iframe"
                 title="Bản đồ địa điểm tiệc cưới"
                 class="h-[280px] md:h-[380px] w-full max-w-[340px] md:max-w-[560px] rounded-2xl overflow-hidden border"
-                src="https://maps.google.com/maps?q=Ng%C3%B5%2012%20Ph%E1%BB%91%20Vi%E1%BB%87t%20Th%E1%BA%AFng%2C%20Ph%C6%B0%E1%BB%9Dng%20Vi%E1%BB%87t%20H%C3%B2a%2C%20Th%C3%A0nh%20ph%E1%BB%91%20H%E1%BA%A3i%20D%C6%B0%C6%A1ng&z=16&output=embed"
+                src="https://www.google.com/maps/embed?pb=!1m26!1m12!1m3!1d158598.70260054583!2d106.10851515734859!3d20.938633997906358!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m11!3e0!4m5!1s0x3135ab128da87f09%3A0x6065b8f5fae02ec7!2zMjY2IMSQ4buZaSBD4bqlbiwgTmfhu41jIEjDoCwgSMOgIE7hu5lpLCBWaeG7h3QgTmFt!3m2!1d21.0362609!2d105.81588909999999!4m3!3m2!1d20.949599!2d106.2956858!5e0!3m2!1svi!2s!4v1796821209267!5m2!1svi!2s"
                 loading="lazy"
                 allowfullscreen
                 referrerpolicy="no-referrer-when-downgrade"
@@ -402,7 +399,7 @@
               ></iframe>
               <a
                 id="map-directions-link"
-                href="https://www.google.com/maps/dir/?api=1&destination=Ng%C3%B5%2012%20Ph%E1%BB%91%20Vi%E1%BB%87t%20Th%E1%BA%AFng%2C%20Ph%C6%B0%E1%BB%9Dng%20Vi%E1%BB%87t%20H%C3%B2a%2C%20Th%C3%A0nh%20ph%E1%BB%91%20H%E1%BA%A3i%20D%C6%B0%C6%A1ng"
+                href="https://www.google.com/maps/dir/?api=1&destination=20.9495990,106.2956858"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm md:text-base font-semibold transition-transform hover:scale-[1.03]"
@@ -548,8 +545,8 @@
                   </div>
                   <div class="mt-2 text-center space-y-0.5">
                     <p class="text-[11px]">Ngân hàng</p>
-                    <p class="text-[11px] font-mono">0000000000</p>
-                    <p class="text-[11px] font-semibold">VAN CHINH</p>
+                    <p class="text-[11px] font-mono">1903 7947 2580 11</p>
+                    <p class="text-[11px] font-semibold">LUONG VAN CHINH</p>
                   </div>
                   <button
                     type="button"
@@ -575,8 +572,8 @@
                   </div>
                   <div class="mt-2 text-center space-y-0.5">
                     <p class="text-[11px]">Ngân hàng</p>
-                    <p class="text-[11px] font-mono">8084856145</p>
-                    <p class="text-[11px] font-semibold">KHANH HOA</p>
+                    <p class="text-[11px] font-mono">1903 7947 1540 11</p>
+                    <p class="text-[11px] font-semibold">NGUYEN THI KHANH HOA</p>
                   </div>
                   <button
                     type="button"

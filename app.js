@@ -326,11 +326,15 @@
   const MAP_VENUES = {
     groom: {
       label: 'Tư Gia Nhà Trai: Ngõ 12, Phố Việt Thắng, Phường Việt Hòa, TP Hải Dương',
-      query: 'Ngõ 12 Phố Việt Thắng, Phường Việt Hòa, Thành phố Hải Dương',
+      query: '20.9495990,106.2956858',
+      embedUrl:
+        'https://www.google.com/maps/embed?pb=!1m26!1m12!1m3!1d158598.70260054583!2d106.10851515734859!3d20.938633997906358!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m11!3e0!4m5!1s0x3135ab128da87f09%3A0x6065b8f5fae02ec7!2zMjY2IMSQ4buZaSBD4bqlbiwgTmfhu41jIEjDoCwgSMOgIE7hu5lpLCBWaeG7h3QgTmFt!3m2!1d21.0362609!2d105.81588909999999!4m3!3m2!1d20.949599!2d106.2956858!5e0!3m2!1svi!2s!4v1796821209267!5m2!1svi!2s',
     },
     bride: {
       label: 'Tư Gia Nhà Gái: Thôn Tân Nghĩa, Xã Văn Giang, Tỉnh Hưng Yên',
-      query: 'Thôn Tân Nghĩa, Văn Giang, Hưng Yên',
+      query: '20.909635,105.942845',
+      embedUrl:
+        'https://www.google.com/maps/embed?pb=!1m26!1m12!1m3!1d75092.60230687268!2d105.87439150200926!3d20.990034498816744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m11!3e0!4m5!1s0x3135ab128da87f09%3A0x6065b8f5fae02ec7!2zMjY2IMSQ4buZaSBD4bqlbiwgTmfhu41jIEjDoCwgSMOgIE7hu5lpLCBWaeG7h3QgTmFt!3m2!1d21.0362609!2d105.81588909999999!4m3!3m2!1d20.909634999999998!2d105.94284499999999!5e0!3m2!1svi!2s!4v1796821144826!5m2!1svi!2s',
     },
   };
 
@@ -345,7 +349,7 @@
     if (!venue) return;
     if (mapAddressText) mapAddressText.textContent = venue.label;
     if (mapIframe) {
-      mapIframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(venue.query)}&z=16&output=embed`;
+      mapIframe.src = venue.embedUrl;
     }
     if (mapDirectionsLink) {
       mapDirectionsLink.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(venue.query)}`;
@@ -557,13 +561,11 @@
   renderWishes();
 
   // --- Background Music Player (Auto-play on open / first interaction) ---
-  const musicFrame = document.getElementById('bg-music');
+  const musicAudio = document.getElementById('bg-music');
   const musicBtn = document.getElementById('music-toggle-btn');
   const musicIconNote = document.getElementById('music-icon-note');
   const musicIconBars = document.getElementById('music-icon-bars');
   const musicRing = document.getElementById('music-disc-ring');
-  const YOUTUBE_ORIGIN = 'https://www.youtube-nocookie.com';
-  let musicFrameReady = false;
   let isPlaying = false;
   let userManuallyPaused = false;
 
@@ -582,90 +584,146 @@
     }
   }
 
-  function tryAutoPlayMusic(markAsPlaying = false) {
-    if (!musicFrame || isPlaying || userManuallyPaused) return false;
-    try {
-      musicFrame.contentWindow.postMessage(
-        JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
-        YOUTUBE_ORIGIN
-      );
-      if (markAsPlaying) {
-        isPlaying = true;
-        updateMusicUI();
-      }
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
+  if (musicBtn && musicAudio) {
+    const unlockEvents = ['pointerdown', 'touchstart', 'keydown', 'click'];
 
-  if (musicBtn && musicFrame) {
-    musicFrame.addEventListener('load', () => {
-      musicFrameReady = true;
-      if (!userManuallyPaused) tryAutoPlayMusic();
+    const removeUnlockListeners = () => {
+      unlockEvents.forEach((ev) => document.removeEventListener(ev, onFirstGesture, true));
+    };
+
+    const tryAutoPlayMusic = () => {
+      if (!musicAudio.paused || userManuallyPaused) return;
+      const playPromise = musicAudio.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            isPlaying = true;
+            updateMusicUI();
+            removeUnlockListeners();
+          })
+          .catch(() => {
+            isPlaying = false;
+            updateMusicUI();
+          });
+      } else {
+        isPlaying = !musicAudio.paused;
+        updateMusicUI();
+        if (isPlaying) removeUnlockListeners();
+      }
+    };
+
+    musicAudio.addEventListener('play', () => {
+      isPlaying = true;
+      updateMusicUI();
+      removeUnlockListeners();
+    });
+
+    musicAudio.addEventListener('pause', () => {
+      isPlaying = false;
+      updateMusicUI();
     });
 
     musicBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      try {
-        if (isPlaying) {
-          musicFrame.contentWindow.postMessage(
-            JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }),
-            YOUTUBE_ORIGIN
-          );
-          isPlaying = false;
-          userManuallyPaused = true;
-        } else {
-          userManuallyPaused = false;
-          musicFrame.contentWindow.postMessage(
-            JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
-            YOUTUBE_ORIGIN
-          );
-          isPlaying = true;
-        }
+      if (!musicAudio.paused) {
+        musicAudio.pause();
+        isPlaying = false;
+        userManuallyPaused = true;
         updateMusicUI();
-      } catch (_) {
-        showToast('Không thể phát nhạc lúc này.', 'error');
+        return;
+      }
+
+      userManuallyPaused = false;
+      const playPromise = musicAudio.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            isPlaying = true;
+            updateMusicUI();
+          })
+          .catch(() => {
+            isPlaying = false;
+            updateMusicUI();
+            showToast('Không thể phát nhạc lúc này.', 'error');
+          });
+      } else {
+        isPlaying = !musicAudio.paused;
+        updateMusicUI();
       }
     });
 
     // Attempt immediate autoplay; browser policy may require the first user gesture.
-    const unlockEvents = ['pointerdown', 'touchstart', 'keydown', 'click'];
-    const onFirstGesture = (e) => {
+    function onFirstGesture(e) {
       if (musicBtn.contains(e.target)) return;
-      tryAutoPlayMusic(true);
-      if (isPlaying) {
-        unlockEvents.forEach((ev) => document.removeEventListener(ev, onFirstGesture, true));
-      }
-    };
+      tryAutoPlayMusic();
+    }
+
     unlockEvents.forEach((ev) => document.addEventListener(ev, onFirstGesture, { capture: true, passive: true }));
-    if (musicFrameReady) tryAutoPlayMusic();
+    tryAutoPlayMusic();
   }
 
-  // --- Slow Auto-Scroll on Open (stops permanently on hold or manual scrollbar/wheel/key) ---
-  let autoScrollActive = true;
+  // --- Slow Auto-Scroll after 20s of inactivity (pauses on touch/hold/scroll/open dialog) ---
+  let autoScrollActive = false;
   let autoScrollRafId = null;
+  let autoScrollIdleTimer = null;
+  let isUserHolding = false;
   let lastFrameTime = null;
   let scrollFloatY = window.scrollY || 0;
   let expectedScrollY = window.scrollY || 0;
   const SCROLL_SPEED_PX_PER_SEC = 36; // Gentle, readable pace
+  const AUTO_SCROLL_IDLE_MS = 20000; // 20 seconds without interaction or open dialog
+
+  function isAnyDialogOpen() {
+    return Boolean(document.querySelector('dialog[open]'));
+  }
 
   function stopAutoScroll() {
-    if (!autoScrollActive) return;
     autoScrollActive = false;
+    lastFrameTime = null;
     if (autoScrollRafId !== null) {
       cancelAnimationFrame(autoScrollRafId);
       autoScrollRafId = null;
     }
   }
 
+  function startAutoScroll() {
+    if (autoScrollActive || isUserHolding || isAnyDialogOpen()) return;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if ((window.scrollY || 0) >= maxScroll - 1) return;
+
+    autoScrollActive = true;
+    lastFrameTime = null;
+    scrollFloatY = window.scrollY || 0;
+    expectedScrollY = scrollFloatY;
+    autoScrollRafId = requestAnimationFrame(stepAutoScroll);
+  }
+
+  function scheduleAutoScrollAfterIdle() {
+    if (autoScrollIdleTimer !== null) {
+      clearTimeout(autoScrollIdleTimer);
+    }
+    autoScrollIdleTimer = setTimeout(() => {
+      autoScrollIdleTimer = null;
+      if (isUserHolding || isAnyDialogOpen()) {
+        scheduleAutoScrollAfterIdle();
+        return;
+      }
+      startAutoScroll();
+    }, AUTO_SCROLL_IDLE_MS);
+  }
+
+  function handleUserActivity() {
+    stopAutoScroll();
+    scheduleAutoScrollAfterIdle();
+  }
+
   function stepAutoScroll(timestamp) {
     if (!autoScrollActive) return;
 
-    // Pause advancing while a modal is open
-    const modalOpen =
-      (lightboxDialog && lightboxDialog.open) ||
-      (rsvpModal && rsvpModal.open);
+    if (isUserHolding || isAnyDialogOpen()) {
+      handleUserActivity();
+      return;
+    }
 
     if (lastFrameTime === null) {
       lastFrameTime = timestamp;
@@ -676,54 +734,77 @@
     const dt = Math.min(0.1, (timestamp - lastFrameTime) / 1000);
     lastFrameTime = timestamp;
 
-    if (!modalOpen) {
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      if (window.scrollY >= maxScroll - 1) {
-        stopAutoScroll();
-        return;
-      }
-
-      scrollFloatY = Math.min(maxScroll, scrollFloatY + SCROLL_SPEED_PX_PER_SEC * dt);
-      expectedScrollY = scrollFloatY;
-      window.scrollTo({ top: scrollFloatY, behavior: 'instant' });
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if ((window.scrollY || 0) >= maxScroll - 1) {
+      stopAutoScroll();
+      return;
     }
+
+    scrollFloatY = Math.min(maxScroll, scrollFloatY + SCROLL_SPEED_PX_PER_SEC * dt);
+    expectedScrollY = scrollFloatY;
+    window.scrollTo({ top: scrollFloatY, behavior: 'instant' });
 
     autoScrollRafId = requestAnimationFrame(stepAutoScroll);
   }
 
-  // Stop auto-scroll if user holds on the invitation or uses wheel/touch/scrollbar/keys
+  // Pause and reset 20s idle timer on touch, hold, wheel, keys, or manual scroll
   const SCROLL_KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
 
-  window.addEventListener('wheel', stopAutoScroll, { passive: true });
-  window.addEventListener('touchstart', stopAutoScroll, { passive: true });
+  window.addEventListener('wheel', handleUserActivity, { passive: true });
+  window.addEventListener('touchstart', () => {
+    isUserHolding = true;
+    handleUserActivity();
+  }, { passive: true });
+  window.addEventListener('touchend', () => {
+    isUserHolding = false;
+    scheduleAutoScrollAfterIdle();
+  }, { passive: true });
+  window.addEventListener('touchcancel', () => {
+    isUserHolding = false;
+    scheduleAutoScrollAfterIdle();
+  }, { passive: true });
+
   window.addEventListener('pointerdown', (e) => {
-    // Allow clicking the floating music button without necessarily killing scroll? Actually holding anywhere on card should stop it.
     if (musicBtn && musicBtn.contains(e.target)) return;
-    stopAutoScroll();
+    isUserHolding = true;
+    handleUserActivity();
+  }, { passive: true });
+  window.addEventListener('pointerup', () => {
+    if (!isUserHolding) return;
+    isUserHolding = false;
+    scheduleAutoScrollAfterIdle();
+  }, { passive: true });
+  window.addEventListener('pointercancel', () => {
+    if (!isUserHolding) return;
+    isUserHolding = false;
+    scheduleAutoScrollAfterIdle();
   }, { passive: true });
 
   window.addEventListener('keydown', (e) => {
-    if (SCROLL_KEYS.has(e.key)) {
-      stopAutoScroll();
+    if (SCROLL_KEYS.has(e.key) || isAnyDialogOpen()) {
+      handleUserActivity();
     }
   });
 
-  // Detect scrollbar drag: if scrollY diverges from expectedScrollY by > 4px, user dragged the scrollbar
+  document.querySelectorAll('dialog').forEach((dlg) => {
+    dlg.addEventListener('close', handleUserActivity);
+  });
+
+  // Detect manual/scrollbar scroll: if scrollY diverges from expectedScrollY by > 4px, reset 20s timer
   window.addEventListener(
     'scroll',
     () => {
-      if (!autoScrollActive) return;
+      if (!autoScrollActive) {
+        scheduleAutoScrollAfterIdle();
+        return;
+      }
       if (Math.abs((window.scrollY || 0) - expectedScrollY) > 4) {
-        stopAutoScroll();
+        handleUserActivity();
       }
     },
     { passive: true }
   );
 
-  // Start gentle auto-scroll shortly after load
-  setTimeout(() => {
-    if (autoScrollActive) {
-      autoScrollRafId = requestAnimationFrame(stepAutoScroll);
-    }
-  }, 800);
+  // Wait 20s of inactivity on load before starting auto-scroll
+  scheduleAutoScrollAfterIdle();
 })();
