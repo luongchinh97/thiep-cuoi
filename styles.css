@@ -279,3 +279,128 @@ dialog.lightbox-modal::backdrop {
 .toast-item {
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* --- Envelope / Cover Screen ("Mở thiệp") --- */
+body.envelope-locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+#envelope-overlay {
+  background: linear-gradient(to bottom right, #2a0404, #1a0202, #100101);
+  transition: opacity 950ms ease-out;
+  will-change: opacity;
+}
+
+#envelope-overlay.is-opening {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope-card.is-sliding-up {
+  animation: none;
+  transform: translate3d(0, -110vh, 0);
+  opacity: 0;
+  transition: transform 1050ms cubic-bezier(0.25, 0.8, 0.25, 1), opacity 850ms ease-out;
+}
+
+@keyframes envelopeShake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(-2px, 0, 0) rotate(-0.4deg);
+  }
+  50% {
+    transform: translate3d(2px, 0, 0) rotate(0.4deg);
+  }
+  75% {
+    transform: translate3d(-1.5px, 0, 0) rotate(-0.25deg);
+  }
+}
+
+.envelope-card.is-shaking {
+  animation: envelopeShake 240ms ease-in-out both;
+}
+
+@keyframes envelopeCardIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.envelope-card {
+  animation: envelopeCardIn 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ambient-rise {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.45;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-115vh) translateX(var(--sway, 0px)) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+@keyframes seal-pulse {
+  0%, 100% {
+    box-shadow: 0 4px 20px rgba(233, 206, 158, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 32px rgba(233, 206, 158, 0.8), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+  }
+}
+
+@keyframes shine {
+  0% {
+    left: -40%;
+  }
+  55%, 100% {
+    left: 130%;
+  }
+}
+
+@keyframes envelopeBurstParticle {
+  0% {
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+.envelope-burst-dot {
+  position: fixed;
+  pointer-events: none;
+  z-index: 120;
+  animation: envelopeBurstParticle 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+#invitation-wrapper {
+  transition: opacity 850ms ease-out;
+}
+
+#invitation-wrapper.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#invitation-wrapper.is-revealed {
+  opacity: 1;
+  pointer-events: auto;
+}

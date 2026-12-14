@@ -16,7 +16,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="font-sans bg-white">
+<body class="font-sans bg-white envelope-locked">
   <!-- Toast Container -->
   <div id="toast-container" class="fixed top-4 left-4 right-4 z-[99999] flex flex-col items-center gap-2 pointer-events-none"></div>
 
@@ -29,7 +29,121 @@
     playsinline
   ></audio>
 
-  <div class="min-h-screen w-full bg-white">
+  <!-- Cover / Envelope Screen ("Mở thiệp") -->
+  <div
+    id="envelope-overlay"
+    class="fixed inset-0 z-[100] flex justify-center overflow-y-auto overflow-x-hidden select-none"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mở thiệp cưới"
+  >
+    <!-- Ambient Rising Particles -->
+    <div style="z-index: 1;" class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <div class="absolute" style="left: 11%; bottom: -30px; color: #e9ce9e; font-size: 18px; --sway: 10px; animation: ambient-rise 20s ease-in-out -5s infinite;">✦</div>
+      <div class="absolute" style="left: 17%; bottom: -30px; color: #e9ce9e; font-size: 16px; --sway: -15px; animation: ambient-rise 23s ease-in-out -14s infinite;">♥</div>
+      <div class="absolute" style="left: 23%; bottom: -30px; color: #FFD700; font-size: 13px; --sway: -2px; animation: ambient-rise 20s ease-in-out -13s infinite;">✦</div>
+      <div class="absolute" style="left: 28%; bottom: -30px; color: #FFD700; font-size: 12px; --sway: 24px; animation: ambient-rise 25s ease-in-out -14s infinite;">❦</div>
+      <div class="absolute" style="left: 34%; bottom: -30px; color: #e9ce9e; font-size: 15px; --sway: 4px; animation: ambient-rise 20s ease-in-out -8s infinite;">✦</div>
+      <div class="absolute" style="left: 45%; bottom: -30px; color: #FFC107; font-size: 17px; --sway: -22px; animation: ambient-rise 21.6s ease-in-out -10s infinite;">♥</div>
+      <div class="absolute" style="left: 52%; bottom: -30px; color: #FFD700; font-size: 11px; --sway: 20px; animation: ambient-rise 22.7s ease-in-out -1s infinite;">✦</div>
+      <div class="absolute" style="left: 62%; bottom: -30px; color: #FFD700; font-size: 12px; --sway: 10px; animation: ambient-rise 20.2s ease-in-out -2.2s infinite;">❦</div>
+      <div class="absolute" style="left: 75%; bottom: -30px; color: #CD853F; font-size: 14px; --sway: -26px; animation: ambient-rise 22s ease-in-out -13s infinite;">✦</div>
+      <div class="absolute" style="left: 80%; bottom: -30px; color: #CD853F; font-size: 19px; --sway: -22px; animation: ambient-rise 18s ease-in-out -9s infinite;">♥</div>
+      <div class="absolute" style="left: 91%; bottom: -30px; color: #CD853F; font-size: 20px; --sway: -28px; animation: ambient-rise 22.3s ease-in-out -20s infinite;">✦</div>
+    </div>
+
+    <!-- Centered Envelope Card -->
+    <div style="z-index: 10;" class="relative my-auto py-8">
+      <div class="envelope-card relative w-[310px] sm:w-[340px] md:w-[520px] lg:w-[600px]">
+        <!-- Top Gold Seal -->
+        <div
+          class="absolute left-1/2 rounded-full flex items-center justify-center"
+          style="top: 50px; width: 56px; height: 56px; transform: translate(-50%, -50%); background: radial-gradient(circle at 30% 30%, #e9ce9e, rgb(203, 176, 128)); z-index: 30; animation: seal-pulse 2s ease-in-out infinite;"
+        >
+          <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" stroke="#360202" stroke-width="1.6">
+            <circle cx="16" cy="16" r="11" />
+            <path d="M16 8v16M8 16h16M11.5 11.5h9v9h-9z" />
+            <circle cx="16" cy="16" r="2" fill="#360202" />
+          </svg>
+        </div>
+
+        <div
+          class="relative rounded-lg"
+          style="box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.2), 0 0 40px rgba(233, 206, 158, 0.15);"
+        >
+          <!-- Card Background + Dragon/Phoenix/Floral Watermarks -->
+          <div
+            class="absolute inset-0 rounded-lg overflow-hidden"
+            style="background: #680e0e; border: 1px solid rgba(233, 206, 158, 0.15); clip-path: inset(0 round 8px);"
+          >
+            <img
+              src="assets/images/rong.webp"
+              alt=""
+              aria-hidden="true"
+              class="absolute pointer-events-none w-[200px] md:w-[280px] -top-[10px] -left-[70px] md:-top-[20px] md:-left-[90px] opacity-20"
+            />
+            <img
+              src="assets/images/phuong.webp"
+              alt=""
+              aria-hidden="true"
+              class="absolute pointer-events-none w-[200px] md:w-[280px] -bottom-[40px] -right-[70px] md:-bottom-[140px] md:-right-[90px] opacity-20"
+            />
+            <img
+              src="assets/images/bg-main.webp"
+              alt=""
+              aria-hidden="true"
+              class="absolute pointer-events-none w-[250px] md:w-[350px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20"
+            />
+          </div>
+
+          <!-- Card Content -->
+          <div class="relative z-10 text-center px-6 pt-28 pb-14 md:pt-24 md:pb-8">
+            <h1 class="font-pinyon mb-2 flex flex-col items-center leading-tight text-4xl sm:text-5xl" style="color: #e9ce9e;">
+              <span class="block w-full text-center">Văn Chính</span>
+              <span class="font-wedding-serif block w-full text-center text-lg leading-none sm:text-xl my-1">&amp;</span>
+              <span class="block w-full text-center">Khánh Hòa</span>
+            </h1>
+
+            <div class="flex items-center justify-center gap-3 mb-2">
+              <div class="w-10 h-px" style="background: linear-gradient(to right, transparent, #e9ce9e);"></div>
+              <span class="text-sm" style="color: #e9ce9e; opacity: 0.7;">❦</span>
+              <div class="w-10 h-px" style="background: linear-gradient(to left, transparent, #e9ce9e);"></div>
+            </div>
+
+            <div class="font-wedding-serif text-[18px] mb-5 flex flex-col items-center" style="color: rgba(233, 206, 158, 0.85);">
+              <span>27 tháng 12, 2026</span>
+            </div>
+
+            <div class="mb-6">
+              <p class="font-wedding-serif text-[18px] font-light mb-1" style="color: rgba(233, 206, 158, 0.85);">
+                Trân trọng kính mời
+              </p>
+              <p
+                id="envelope-guest-name"
+                class="hidden font-wedding-serif text-[20px] md:text-[22px] font-semibold tracking-wide mt-1"
+                style="color: #e9ce9e;"
+              ></p>
+            </div>
+
+            <button
+              id="open-invitation-btn"
+              type="button"
+              class="font-wedding-serif relative px-8 py-2.5 text-lg font-semibold sm:font-medium rounded-full shadow-lg cursor-pointer flex w-fit items-center justify-center mx-auto overflow-hidden transition-transform duration-200 hover:scale-105 active:scale-95"
+              style="background-color: #e9ce9e; color: #360202; box-shadow: 0 4px 14px rgba(233, 206, 158, 0.35);"
+            >
+              <span>Mở thiệp</span>
+              <div
+                class="absolute top-0 h-full w-8 pointer-events-none"
+                style="background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent); animation: shine 3s ease-in-out infinite;"
+              ></div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="invitation-wrapper" class="min-h-screen w-full bg-white is-hidden">
     <main class="min-h-screen w-full flex justify-center overflow-x-clip bg-white">
       <div
         class="relative w-full max-w-[480px] md:max-w-[900px] md:mx-auto overflow-hidden md:border md:border-[#e9ce9e22] rounded shadow-2xl"
@@ -605,7 +719,7 @@
   </div>
 
   <!-- Floating Music Player Button -->
-  <div class="fixed bottom-6 right-4 sm:right-6 z-40">
+  <div id="music-floating-wrap" class="fixed bottom-6 right-4 sm:right-6 z-40 opacity-0 pointer-events-none transition-opacity duration-700">
     <button
       id="music-toggle-btn"
       type="button"

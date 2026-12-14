@@ -1,6 +1,12 @@
 (() => {
   'use strict';
 
+  // Always start from the very top (prevent browser scroll restoration across reloads)
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
   // --- Toast Helper ---
   const toastContainer = document.getElementById('toast-container');
   function showToast(message, type = 'success') {
@@ -134,6 +140,12 @@
   let slideResumeTimeoutId = null;
   let isHoldingSlide = false;
 
+  const envelopeOverlay = document.getElementById('envelope-overlay');
+  const openInvitationBtn = document.getElementById('open-invitation-btn');
+  const invitationWrapper = document.getElementById('invitation-wrapper');
+  const musicFloatingWrap = document.getElementById('music-floating-wrap');
+  let isInvitationOpened = !envelopeOverlay;
+
   function stopAutoSlide() {
     if (slideIntervalId !== null) {
       clearInterval(slideIntervalId);
@@ -143,7 +155,7 @@
 
   function startAutoSlide() {
     stopAutoSlide();
-    if (isHoldingSlide) return;
+    if (!isInvitationOpened || isHoldingSlide) return;
     slideIntervalId = setInterval(() => {
       if (isHoldingSlide) return;
       if (lightboxDialog && lightboxDialog.open) return;
@@ -568,6 +580,7 @@
   const musicRing = document.getElementById('music-disc-ring');
   let isPlaying = false;
   let userManuallyPaused = false;
+  let startMusicOnOpen = () => {};
 
   function updateMusicUI() {
     if (!musicBtn) return;
@@ -659,6 +672,7 @@
     }
 
     unlockEvents.forEach((ev) => document.addEventListener(ev, onFirstGesture, { capture: true, passive: true }));
+    startMusicOnOpen = tryAutoPlayMusic;
     tryAutoPlayMusic();
   }
 
@@ -699,6 +713,7 @@
   }
 
   function scheduleAutoScrollAfterIdle() {
+    if (!isInvitationOpened) return;
     if (autoScrollIdleTimer !== null) {
       clearTimeout(autoScrollIdleTimer);
     }
@@ -805,6 +820,108 @@
     { passive: true }
   );
 
-  // Wait 20s of inactivity on load before starting auto-scroll
-  scheduleAutoScrollAfterIdle();
+  // --- Dynamic Guest Name from URL (?guest=..., ?to=..., ?name=..., ?moi=..., ?khach=...) ---
+  const envelopeGuestEl = document.getElementById('envelope-guest-name');
+  if (envelopeGuestEl) {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const guestParam =
+        params.get('guest') ||
+        params.get('to') ||
+        params.get('name') ||
+        params.get('moi') ||
+        params.get('khach') ||
+        '';
+      const guestName = guestParam.trim().slice(0, 120);
+      if (guestName) {
+        envelopeGuestEl.textContent = guestName;
+        envelopeGuestEl.classList.remove('hidden');
+      }
+    } catch (_) {}
+  }
+
+  // --- Envelope / Cover Screen ("Mở thiệp") ---
+  function spawnEnvelopeBurst(originEl) {
+    if (!originEl) return;
+    const rect = originEl.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const colors = ['#e9ce9e', '#facc15', '#fff3c4', '#d9bc86', '#f97316'];
+
+    for (let i = 0; i < 18; i += 1) {
+      const dot = document.createElement('span');
+      dot.className = 'envelope-burst-dot';
+      const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.3;
+      const dist = 70 + Math.random() * 110;
+      const tx = Math.round(Math.cos(angle) * dist);
+      const ty = Math.round(Math.sin(angle) * dist - 20);
+      const rot = Math.round((Math.random() - 0.5) * 360);
+
+      dot.style.left = `${cx}px`;
+      dot.style.top = `${cy}px`;
+      dot.style.setProperty('--tx', `${tx}px`);
+      dot.style.setProperty('--ty', `${ty}px`);
+      dot.style.setProperty('--rot', `${rot}deg`);
+      dot.style.color = colors[i % colors.length];
+      dot.style.fontSize = `${10 + Math.round(Math.random() * 10)}px`;
+      dot.textContent = i % 2 === 0 ? '✦' : '•';
+
+      document.body.appendChild(dot);
+      setTimeout(() => dot.remove(), 950);
+    }
+  }
+
+  const envelopeCard = envelopeOverlay ? envelopeOverlay.querySelector('.envelope-card') : null;
+
+  if (envelopeOverlay && openInvitationBtn) {
+    openInvitationBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isInvitationOpened) return;
+      isInvitationOpened = true;
+
+      // Start music directly inside the user click gesture
+      startMusicOnOpen();
+
+      // Phase 1: Gentle shake + gold sparkle burst
+      spawnEnvelopeBurst(openInvitationBtn);
+      if (envelopeCard) {
+        envelopeCard.classList.add('is-shaking');
+      }
+
+      // Phase 2: Slide ONLY the red card upward & fade out while fading overlay and revealing main invitation
+      setTimeout(() => {
+        if (envelopeCard) {
+          envelopeCard.classList.remove('is-shaking');
+          envelopeCard.classList.add('is-sliding-up');
+        }
+        envelopeOverlay.classList.add('is-opening');
+
+        // Reveal main wedding invitation underneath from the very top
+        document.body.classList.remove('envelope-locked');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        scrollFloatY = 0;
+        expectedScrollY = 0;
+        if (invitationWrapper) {
+          invitationWrapper.classList.remove('is-hidden');
+          invitationWrapper.classList.add('is-revealed');
+        }
+        if (musicFloatingWrap) {
+          musicFloatingWrap.classList.remove('opacity-0', 'pointer-events-none');
+        }
+      }, 240);
+
+      setTimeout(() => {
+        envelopeOverlay.style.display = 'none';
+        isUserHolding = false;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        scrollFloatY = 0;
+        expectedScrollY = 0;
+        startAutoSlide();
+        startAutoScroll();
+      }, 1150);
+    });
+  } else {
+    // Fallback if overlay is not present
+    scheduleAutoScrollAfterIdle();
+  }
 })();
