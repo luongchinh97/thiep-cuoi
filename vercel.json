@@ -9,11 +9,11 @@
   "rewrites": [
     {
       "source": "/hanhphuc",
-      "destination": "/index.html"
+      "destination": "/hanhphuc/index.html"
     },
     {
       "source": "/hanhphuc/",
-      "destination": "/index.html"
+      "destination": "/hanhphuc/index.html"
     }
   ],
   "headers": [
