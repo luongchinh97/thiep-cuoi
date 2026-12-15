@@ -1,4 +1,21 @@
 {
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/hanhphuc",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/hanhphuc",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/hanhphuc/",
+      "destination": "/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
